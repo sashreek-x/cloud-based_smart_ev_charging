@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Cannot_Be_Negative</fullName>
+    <active>true</active>
+    <errorConditionFormula>Price_Per_kWh__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Price_Per_kWh__c</errorDisplayField>
+    <errorMessage>Price per kWh cannot be negative.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Slot_Must_Be_In_Service</fullName>
+    <active>true</active>
+    <description>Blocks reservations against a slot or station that is out of service.</description>
+    <errorConditionFormula>AND(
+  ISNEW(),
+  NOT(ISBLANK(Charging_Slot__c)),
+  NOT(Charging_Slot__r.Is_Bookable__c)
+)</errorConditionFormula>
+    <errorDisplayField>Charging_Slot__c</errorDisplayField>
+    <errorMessage>This slot is not available for booking. Its station or charger is out of service.</errorMessage>
+</ValidationRule>

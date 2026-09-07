@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_Availability__c</fullName>
+    <description>True when the station is Active and has at least one free slot right now.</description>
+    <externalId>false</externalId>
+    <formula>AND(ISPICKVAL(Status__c, &quot;Active&quot;), Available_Slots__c &gt; 0)</formula>
+    <label>Has Availability</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

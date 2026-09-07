@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Charger_Type__c</fullName>
+    <description>Connector standard, so drivers only book a slot their vehicle can use.</description>
+    <label>Charger Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AC Type 2</fullName>
+                <default>true</default>
+                <label>AC Type 2</label>
+            </value>
+            <value>
+                <fullName>CCS2</fullName>
+                <default>false</default>
+                <label>CCS2</label>
+            </value>
+            <value>
+                <fullName>CHAdeMO</fullName>
+                <default>false</default>
+                <label>CHAdeMO</label>
+            </value>
+            <value>
+                <fullName>Bharat DC-001</fullName>
+                <default>false</default>
+                <label>Bharat DC-001</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Active_Reservation__c</fullName>
+    <description>True while the booking still holds the slot. Used by the slot status sync flow.</description>
+    <externalId>false</externalId>
+    <formula>OR(ISPICKVAL(Status__c, &quot;Reserved&quot;), ISPICKVAL(Status__c, &quot;In Progress&quot;))</formula>
+    <label>Is Active Reservation</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

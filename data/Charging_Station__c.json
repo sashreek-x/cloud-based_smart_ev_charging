@@ -1,0 +1,69 @@
+{
+  "records": [
+    {
+      "attributes": { "type": "Charging_Station__c", "referenceId": "StationVitGate" },
+      "Name": "VIT Main Gate Hub",
+      "Station_Code__c": "STN-VLR-001",
+      "Address__c": "Katpadi Road, opposite VIT main gate",
+      "City__c": "Vellore",
+      "Status__c": "Active",
+      "Operating_Hours__c": "24x7",
+      "Contact_Phone__c": "+91 416 220 2020",
+      "Average_Wait_Minutes__c": 5,
+      "Location__Latitude__s": 12.9692,
+      "Location__Longitude__s": 79.1559
+    },
+    {
+      "attributes": { "type": "Charging_Station__c", "referenceId": "StationKatpadi" },
+      "Name": "Katpadi Junction Charge Point",
+      "Station_Code__c": "STN-VLR-002",
+      "Address__c": "Katpadi Railway Junction, east car park",
+      "City__c": "Vellore",
+      "Status__c": "Active",
+      "Operating_Hours__c": "05:00 - 23:00",
+      "Contact_Phone__c": "+91 416 220 3131",
+      "Average_Wait_Minutes__c": 25,
+      "Location__Latitude__s": 12.9698,
+      "Location__Longitude__s": 79.1378
+    },
+    {
+      "attributes": { "type": "Charging_Station__c", "referenceId": "StationFort" },
+      "Name": "Vellore Fort Charging Bay",
+      "Station_Code__c": "STN-VLR-003",
+      "Address__c": "Fort Road, near the museum entrance",
+      "City__c": "Vellore",
+      "Status__c": "Active",
+      "Operating_Hours__c": "06:00 - 22:00",
+      "Contact_Phone__c": "+91 416 220 4242",
+      "Average_Wait_Minutes__c": 0,
+      "Location__Latitude__s": 12.9195,
+      "Location__Longitude__s": 79.1325
+    },
+    {
+      "attributes": { "type": "Charging_Station__c", "referenceId": "StationOmr" },
+      "Name": "Chennai OMR Express Charge",
+      "Station_Code__c": "STN-CHN-001",
+      "Address__c": "Old Mahabalipuram Road, Thoraipakkam",
+      "City__c": "Chennai",
+      "Status__c": "Active",
+      "Operating_Hours__c": "24x7",
+      "Contact_Phone__c": "+91 44 4000 5050",
+      "Average_Wait_Minutes__c": 15,
+      "Location__Latitude__s": 12.8996,
+      "Location__Longitude__s": 80.2209
+    },
+    {
+      "attributes": { "type": "Charging_Station__c", "referenceId": "StationRanipet" },
+      "Name": "Ranipet Highway Stop",
+      "Station_Code__c": "STN-RNP-001",
+      "Address__c": "NH 48 service road, Ranipet",
+      "City__c": "Ranipet",
+      "Status__c": "Under Maintenance",
+      "Operating_Hours__c": "24x7",
+      "Contact_Phone__c": "+91 4172 25 6060",
+      "Average_Wait_Minutes__c": 0,
+      "Location__Latitude__s": 12.9249,
+      "Location__Longitude__s": 79.3308
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Charging_Station__c$Name</field>
+    </columns>
+    <columns>
+        <field>Charging_Station__c$Station_Code__c</field>
+    </columns>
+    <columns>
+        <field>Charging_Station__c$Status__c</field>
+    </columns>
+    <columns>
+        <field>Charging_Station__c$Total_Slots__c</field>
+    </columns>
+    <columns>
+        <field>Charging_Station__c$Available_Slots__c</field>
+    </columns>
+    <columns>
+        <field>Charging_Station__c$Occupancy_Percent__c</field>
+    </columns>
+    <columns>
+        <field>Charging_Station__c$Average_Wait_Minutes__c</field>
+    </columns>
+    <description>Live capacity across the network: how many slots each station has and how many are free right now.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Charging_Station__c$City__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Slot Availability by Station</name>
+    <reportType>Charging_Station__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Charging_Station__c$CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

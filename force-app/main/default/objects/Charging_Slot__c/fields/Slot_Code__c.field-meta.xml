@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Slot_Code__c</fullName>
+    <description>Label painted on the physical bay, e.g. A1, B3.</description>
+    <label>Slot Code</label>
+    <length>20</length>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+</CustomField>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>How_Did_The_Booking_Move</name>
+        <label>How did the booking move?</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>No live slot change needed</defaultConnectorLabel>
+        <rules>
+            <name>Charging_Started</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>In Progress</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Mark_Slot_Occupied</targetReference>
+            </connector>
+            <label>Charging Started</label>
+        </rules>
+        <rules>
+            <name>Booking_Closed_Out</name>
+            <conditionLogic>1 OR 2 OR 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Cancelled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>No Show</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Release_Slot</targetReference>
+            </connector>
+            <label>Booking Closed Out</label>
+        </rules>
+    </decisions>
+    <description>Keeps the live status of a charging slot in step with the booking that is using it, so the station availability roll-ups and the recommendation engine always reflect reality. A future reservation deliberately does not lock the slot: time-window conflicts are handled by BookingTriggerHandler, while this flow only tracks what is physically happening at the charger right now.</description>
+    <environments>Default</environments>
+    <interviewLabel>Slot Status Sync {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Slot Status Sync</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Mark_Slot_Occupied</name>
+        <label>Mark Slot Occupied</label>
+        <locationX>182</locationX>
+        <locationY>407</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Charging_Slot__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Under Maintenance</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Occupied</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Charging_Slot__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Release_Slot</name>
+        <label>Release Slot</label>
+        <locationX>446</locationX>
+        <locationY>407</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Charging_Slot__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Under Maintenance</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Available</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Charging_Slot__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>How_Did_The_Booking_Move</targetReference>
+        </connector>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.Status__c})</filterFormula>
+        <object>Booking__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

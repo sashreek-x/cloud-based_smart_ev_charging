@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vehicle_Number_Required_To_Reserve</fullName>
+    <active>true</active>
+    <description>Station staff need a plate to match the arriving vehicle to the reservation.</description>
+    <errorConditionFormula>AND(
+  Is_Active_Reservation__c,
+  ISBLANK(Vehicle_Number__c)
+)</errorConditionFormula>
+    <errorDisplayField>Vehicle_Number__c</errorDisplayField>
+    <errorMessage>Enter the vehicle registration number for an active reservation.</errorMessage>
+</ValidationRule>

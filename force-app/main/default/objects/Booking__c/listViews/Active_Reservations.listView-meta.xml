@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Reservations</fullName>
+    <columns>NAME</columns>
+    <columns>Station_Name__c</columns>
+    <columns>Charging_Slot__c</columns>
+    <columns>Driver__c</columns>
+    <columns>Start_Time__c</columns>
+    <columns>End_Time__c</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Booking__c.Is_Active_Reservation__c</field>
+        <operation>equals</operation>
+        <value>true</value>
+    </filters>
+    <label>Active Reservations</label>
+</ListView>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Booking_Cannot_Start_In_Past</fullName>
+    <active>true</active>
+    <description>New reservations must be for the future. A five minute grace window absorbs clock drift and slow form submits.</description>
+    <errorConditionFormula>AND(
+  ISNEW(),
+  NOT(ISBLANK(Start_Time__c)),
+  Start_Time__c &lt; (NOW() - 0.00347)
+)</errorConditionFormula>
+    <errorDisplayField>Start_Time__c</errorDisplayField>
+    <errorMessage>A new booking cannot start in the past.</errorMessage>
+</ValidationRule>

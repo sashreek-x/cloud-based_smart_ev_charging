@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Charging_Slot__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Slot being reserved. Lookup rather than master-detail so booking history survives slot decommissioning decisions.</description>
+    <label>Charging Slot</label>
+    <referenceTo>Charging_Slot__c</referenceTo>
+    <relationshipLabel>Bookings</relationshipLabel>
+    <relationshipName>Bookings</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,196 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot1"
+      },
+      "Charging_Station__c": "@StationVitGate",
+      "Slot_Code__c": "A1",
+      "Status__c": "Available",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 60,
+      "Price_Per_kWh__c": 19.5
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot2"
+      },
+      "Charging_Station__c": "@StationVitGate",
+      "Slot_Code__c": "A2",
+      "Status__c": "Available",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 60,
+      "Price_Per_kWh__c": 19.5
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot3"
+      },
+      "Charging_Station__c": "@StationVitGate",
+      "Slot_Code__c": "A3",
+      "Status__c": "Occupied",
+      "Charger_Type__c": "AC Type 2",
+      "Power_Rating_kW__c": 7.4,
+      "Price_Per_kWh__c": 12.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot4"
+      },
+      "Charging_Station__c": "@StationVitGate",
+      "Slot_Code__c": "A4",
+      "Status__c": "Available",
+      "Charger_Type__c": "AC Type 2",
+      "Power_Rating_kW__c": 7.4,
+      "Price_Per_kWh__c": 12.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot5"
+      },
+      "Charging_Station__c": "@StationKatpadi",
+      "Slot_Code__c": "B1",
+      "Status__c": "Occupied",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 50,
+      "Price_Per_kWh__c": 18.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot6"
+      },
+      "Charging_Station__c": "@StationKatpadi",
+      "Slot_Code__c": "B2",
+      "Status__c": "Occupied",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 50,
+      "Price_Per_kWh__c": 18.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot7"
+      },
+      "Charging_Station__c": "@StationKatpadi",
+      "Slot_Code__c": "B3",
+      "Status__c": "Available",
+      "Charger_Type__c": "Bharat DC-001",
+      "Power_Rating_kW__c": 15,
+      "Price_Per_kWh__c": 14.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot8"
+      },
+      "Charging_Station__c": "@StationFort",
+      "Slot_Code__c": "C1",
+      "Status__c": "Available",
+      "Charger_Type__c": "AC Type 2",
+      "Power_Rating_kW__c": 7.4,
+      "Price_Per_kWh__c": 11.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot9"
+      },
+      "Charging_Station__c": "@StationFort",
+      "Slot_Code__c": "C2",
+      "Status__c": "Available",
+      "Charger_Type__c": "AC Type 2",
+      "Power_Rating_kW__c": 7.4,
+      "Price_Per_kWh__c": 11.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot10"
+      },
+      "Charging_Station__c": "@StationOmr",
+      "Slot_Code__c": "D1",
+      "Status__c": "Available",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 120,
+      "Price_Per_kWh__c": 22.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot11"
+      },
+      "Charging_Station__c": "@StationOmr",
+      "Slot_Code__c": "D2",
+      "Status__c": "Available",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 120,
+      "Price_Per_kWh__c": 22.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot12"
+      },
+      "Charging_Station__c": "@StationOmr",
+      "Slot_Code__c": "D3",
+      "Status__c": "Occupied",
+      "Charger_Type__c": "CHAdeMO",
+      "Power_Rating_kW__c": 50,
+      "Price_Per_kWh__c": 20.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot13"
+      },
+      "Charging_Station__c": "@StationOmr",
+      "Slot_Code__c": "D4",
+      "Status__c": "Available",
+      "Charger_Type__c": "AC Type 2",
+      "Power_Rating_kW__c": 7.4,
+      "Price_Per_kWh__c": 13.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot14"
+      },
+      "Charging_Station__c": "@StationOmr",
+      "Slot_Code__c": "D5",
+      "Status__c": "Under Maintenance",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 120,
+      "Price_Per_kWh__c": 22.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot15"
+      },
+      "Charging_Station__c": "@StationRanipet",
+      "Slot_Code__c": "E1",
+      "Status__c": "Under Maintenance",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 50,
+      "Price_Per_kWh__c": 18.0
+    },
+    {
+      "attributes": {
+        "type": "Charging_Slot__c",
+        "referenceId": "Slot16"
+      },
+      "Charging_Station__c": "@StationRanipet",
+      "Slot_Code__c": "E2",
+      "Status__c": "Under Maintenance",
+      "Charger_Type__c": "CCS2",
+      "Power_Rating_kW__c": 50,
+      "Price_Per_kWh__c": 18.0
+    }
+  ]
+}

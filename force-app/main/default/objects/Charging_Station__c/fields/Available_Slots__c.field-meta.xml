@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Available_Slots__c</fullName>
+    <description>Roll-up count of slots currently in Available status. Drives the availability half of the recommendation score.</description>
+    <label>Available Slots</label>
+    <summaryFilterItems>
+        <field>Charging_Slot__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Available</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Charging_Slot__c.Charging_Station__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Station_Needs_Location</fullName>
+    <active>true</active>
+    <description>Active stations must be geocoded, otherwise they can never be recommended by distance.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Status__c, &quot;Active&quot;),
+  OR(ISBLANK(Location__Latitude__s), ISBLANK(Location__Longitude__s))
+)</errorConditionFormula>
+    <errorDisplayField>Location__c</errorDisplayField>
+    <errorMessage>An Active station must have a latitude and longitude so drivers can be routed to it.</errorMessage>
+</ValidationRule>

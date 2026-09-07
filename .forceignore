@@ -1,0 +1,12 @@
+# List files or directories below to ignore them when converting source to Metadata API format.
+package.xml
+
+# LWC configuration files
+**/jsconfig.json
+**/.eslintrc.json
+
+# LWC Jest
+**/__tests__/**
+
+# Profiles are org-specific; this project ships permission sets instead.
+**/profiles/**

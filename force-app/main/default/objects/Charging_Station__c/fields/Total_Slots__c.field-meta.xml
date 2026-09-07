@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Slots__c</fullName>
+    <description>Roll-up count of every charging slot that belongs to this station.</description>
+    <label>Total Slots</label>
+    <summaryForeignKey>Charging_Slot__c.Charging_Station__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

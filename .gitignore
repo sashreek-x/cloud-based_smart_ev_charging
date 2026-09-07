@@ -1,0 +1,25 @@
+# Salesforce cache
+.sf/
+.sfdx/
+.localdevserver/
+deploy-options.json
+
+# Logs
+*.log
+logs/
+
+# LWC VSCode autocomplete
+**/lwc/jsconfig.json
+
+# Dependencies
+node_modules/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build output
+/dist/
+/coverage/

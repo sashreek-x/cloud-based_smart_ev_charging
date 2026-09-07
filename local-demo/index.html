@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart EV Charging — Local Demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+    <div class="masthead__inner">
+        <div class="brand">
+            <span class="brand__name">Smart EV Charging</span>
+            <span class="brand__tag">local prototype</span>
+        </div>
+        <div class="roleswitch" role="group" aria-label="Switch persona">
+            <button type="button" id="roleDriver" aria-pressed="true">Driver</button>
+            <button type="button" id="roleAdmin" aria-pressed="false">Admin</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <p class="banner">
+        <strong>This is a local stand-in, not the Salesforce org.</strong>
+        It runs the same rules — the recommendation score, the availability check, the
+        six validation rules and the overlap guard — ported to plain JavaScript in
+        <code>engine.js</code>, against the same sample data in <code>/data</code>.
+        Deploying <code>force-app</code> to a real org is what makes it the actual product.
+    </p>
+
+    <!-- ============================ DRIVER ============================ -->
+    <section class="view" id="viewDriver">
+        <div class="card">
+            <h2 class="card__title">Where are you?</h2>
+            <div class="grid grid--controls">
+                <label class="field"><span>Latitude</span>
+                    <input type="number" id="lat" step="0.0001" value="12.9692"></label>
+                <label class="field"><span>Longitude</span>
+                    <input type="number" id="lon" step="0.0001" value="79.1559"></label>
+                <label class="field"><span>Search radius (km)</span>
+                    <input type="number" id="radius" min="1" max="200" value="25"></label>
+                <div><button type="button" class="action ghost" id="useMyLocation">Use my location</button></div>
+                <div><button type="button" class="action" id="rank">Rank stations</button></div>
+            </div>
+            <p class="breakdown" style="margin-top:12px">
+                <span>Score = 0.50 × distance + 0.30 × availability + 0.20 × wait, each normalised to 0–1.</span>
+            </p>
+        </div>
+
+        <div class="card">
+            <h2 class="card__title">Recommended stations</h2>
+            <div id="stationResults"></div>
+        </div>
+
+        <div class="card" id="bookingCard" hidden>
+            <h2 class="card__title">Reserve a slot at <span id="bookingStationName"></span></h2>
+            <div id="bookingMessages"></div>
+            <div class="grid grid--controls">
+                <label class="field"><span>Start time</span>
+                    <input type="datetime-local" id="startTime"></label>
+                <label class="field"><span>Minutes (15–240)</span>
+                    <input type="number" id="duration" min="15" max="240" step="15" value="60"></label>
+                <label class="field"><span>Charger type</span>
+                    <select id="chargerType">
+                        <option value="">Any</option>
+                        <option>AC Type 2</option>
+                        <option>CCS2</option>
+                        <option>CHAdeMO</option>
+                        <option>Bharat DC-001</option>
+                    </select></label>
+                <label class="field"><span>Vehicle number</span>
+                    <input type="text" id="vehicle" placeholder="TN23AB1234" value="TN23AB1234"></label>
+                <div><button type="button" class="action ghost" id="findSlots">Find free slots</button></div>
+            </div>
+            <div id="slotResults" style="margin-top:16px"></div>
+        </div>
+
+        <div class="card">
+            <h2 class="card__title">My bookings</h2>
+            <div id="myBookings"></div>
+        </div>
+    </section>
+
+    <!-- ============================ ADMIN ============================= -->
+    <section class="view" id="viewAdmin" hidden>
+        <div class="card">
+            <div class="hero">
+                <span class="hero__value" id="heroFree">—</span>
+                <span class="hero__label">chargers free right now, across the network</span>
+            </div>
+        </div>
+
+        <div class="tiles" style="margin-bottom:20px">
+            <div class="tile"><div class="tile__label">Stations</div><div class="tile__value" id="kpiStations">—</div></div>
+            <div class="tile"><div class="tile__label">Chargers</div><div class="tile__value" id="kpiSlots">—</div></div>
+            <div class="tile"><div class="tile__label">Active reservations</div><div class="tile__value" id="kpiActive">—</div></div>
+            <div class="tile"><div class="tile__label">Network occupancy</div><div class="tile__value" id="kpiOccupancy">—</div></div>
+        </div>
+
+        <div class="card">
+            <h2 class="card__title">Stations</h2>
+            <div class="tablewrap">
+                <table>
+                    <thead><tr>
+                        <th>Station</th><th>City</th><th>Status</th>
+                        <th class="num">Free</th><th class="num">Total</th>
+                        <th style="min-width:170px">Occupancy</th><th class="num">Wait (min)</th>
+                    </tr></thead>
+                    <tbody id="adminStations"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card__title">Chargers</h2>
+            <div class="tablewrap">
+                <table>
+                    <thead><tr>
+                        <th>Slot</th><th>Station</th><th>Type</th>
+                        <th class="num">kW</th><th class="num">₹/kWh</th><th>Status</th>
+                    </tr></thead>
+                    <tbody id="adminSlots"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card__title">All bookings</h2>
+            <div id="adminBookingMessages"></div>
+            <div class="tablewrap">
+                <table>
+                    <thead><tr>
+                        <th>Booking</th><th>Station</th><th>Slot</th><th>Vehicle</th>
+                        <th>Window</th><th class="num">₹ est.</th><th>Status</th>
+                    </tr></thead>
+                    <tbody id="adminBookings"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

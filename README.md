@@ -37,6 +37,23 @@ no visibility for anyone.
 
 ---
 
+## See it running without an org
+
+There is a local prototype that runs the same rules — the recommendation score, the
+availability check, the six validation rules and the overlap guard — in plain
+JavaScript against the same sample data:
+
+```bash
+./scripts/serve-local-demo.sh     # http://localhost:3000/local-demo/
+```
+
+It needs no Salesforce CLI, no org and no login. See
+[`local-demo/README.md`](local-demo/README.md) for a walkthrough of what to try.
+It demonstrates the rules; it does not replace the deploy — the permission sets,
+sharing model, reports and dashboard only exist in the org.
+
+---
+
 ## Quick start
 
 Requires the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli)
@@ -135,9 +152,10 @@ force-app/main/default/
 ├── reports/          Availability, booking status, demand by station
 ├── tabs/             Object tabs and the driver home tab
 └── triggers/         BookingTrigger
+local-demo/           Runnable local prototype of the same rules (no org needed)
 data/                 Sample stations and slots with an import plan
 docs/                 Data model, architecture and deployment notes
-scripts/              Scratch-org setup and test runner
+scripts/              Scratch-org setup, test runner, local demo server
 ```
 
 ---

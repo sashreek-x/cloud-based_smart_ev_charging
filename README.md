@@ -8,14 +8,6 @@ single dashboard.
 Built as a Salesforce DX project — every object, flow, class and permission set in
 this repository deploys into a fresh org with one command.
 
-**Team**
-| Reg. No. | Name |
-| --- | --- |
-| 24BME0193 | Sashreek Das |
-| 24BMV0008 | Shreyas Kumar |
-| 24BME0622 | Sumit Nair |
-
----
 
 ## The problem
 
